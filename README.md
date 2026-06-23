@@ -2,36 +2,35 @@
 
 # Simple Bash Utils
 
-This project implements simplified versions of `cat` and `grep` utilities adhering to the POSIX.1-2017 standard.
+`s21_cat` and `s21_grep` reproduce the core behavior of the standard Unix tools in C.
 
-- [Cat Implementation](#cat-implementation)
-- [Grep Implementation](#grep-implementation)
-- [Build and Usage](#build-and-usage)
-- [License](#license)
+**Built:** April 26–May 13, 2024.
 
-## Features
+The project solves a practical systems-programming task: parse real command-line options, process multiple files and match the output of native utilities on Linux and macOS.
 
-### Cat Implementation
-- Supports key options: -b, -e, -n, -s, -t, -v
-- Efficient handling of multiple input files
-- Proper handling of multiple EOF characters within files
-- Platform-specific behavior:
-    - When compiled on macOS, simulates macOS cat utility behavior
-    - When compiled on Linux, simulates GNU cat utility behavior
+## Implementation highlights
 
-### Grep Implementation
-- Support for basic regular expressions (BRE)
-- Key options: -e, -i, -v, -c, -l, -n, -h, -s, -f, -o
-- Regular expressions stored in linked list for multiple pattern support
-- Bit fields used for flag management
+- `cat` supports `-b`, `-e`, `-n`, `-s`, `-t`, `-v` and GNU long options.
+- `grep` supports `-e`, `-i`, `-v`, `-c`, `-l`, `-n`, `-h`, `-s`, `-f` and `-o`.
+- `getopt_long` handles CLI parsing.
+- Flags are stored as bit masks in `cat` and bit fields in `grep`.
+- `grep` uses POSIX regex and keeps multiple compiled patterns in a dynamic list.
+- Both tools share one error-reporting module.
+- Shell tests compare the results with system `cat` and `grep`.
 
-## Build and Usage
+## Build and test
 
 ```bash
-make
-./cat [OPTIONS] [FILE...]
-./grep [OPTIONS] [PATTERN] [FILE...]
+make -C cat
+make -C grep
+
+./cat/s21_cat -n README.md
+./grep/s21_grep -in "error" common/*.c
+
+make -C cat test
+make -C grep test
 ```
 
 ## License
-This project is licensed under the Apache License, Version 2.0. See LICENSE file for details.
+
+Apache License 2.0. See [LICENSE](LICENSE).
